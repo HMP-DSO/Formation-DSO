@@ -30,6 +30,31 @@ def upload():
 def error():
     return render_template('error.html')
 
+@app.route('/files')
+def files():
+    path = f'{Path(__file__).parent}'
+    file_path = path + "\\files"
+    print(file_path)
+    fichier = []
+    for item in os.listdir(file_path):
+        fichier.append(item)
+    return render_template('files.html', files=fichier)
+
+
+@app.route('/view')
+def view_file():
+    filename = request.args.get('file')  # Paramètre `file` passé dans l'URL
+    base_path = os.path.abspath('./files')  # Répertoire sécurisé
+    requested_path = os.path.abspath(os.path.join(base_path, filename))
+
+
+    try:
+        with open(requested_path, 'r') as file:
+            content = file.read()  # Lire le contenu du fichier
+        return render_template('filecontent.html', filename=filename, content=content)
+    except Exception as e:
+        abort(500, description=str(e))
+
 #Crée le /upload du HTML et permet de sélectionner un fichier et de l'envoyer
 @app.route('/uploaded', methods=['GET', 'POST'])
 def uploaded():
@@ -59,22 +84,25 @@ def uploaded():
                 return render_template('error.html', err=err)
             else:
                 print(f"{Fore.GREEN}[+] file uploded ! {file_name}{Fore.RESET}")
-                path = f'{Path(__file__).parent}'
-                path_full_write = f"{path}\\files\{file_name}"
-                content = readfile(file_name)
+                base_path = os.path.abspath(f'{Path(__file__).parent}/files')
+                path_full_write = os.path.normpath(os.path.join(base_path, file_name))
+                if not path_full_write.startswith(base_path):
+                    err = "Invalid file path"
+                    return render_template('error.html', err=err)
+                content = readfile(path_full_write)
                 writefile(path_full_write, content)
 
 
     return render_template('upload.html', file_content=file_content)
 
-def  readfile(file_name):
-    with open (file_name, "r") as fichier:
+def  readfile(file_path):
+    with open (file_path, "r") as fichier:
         content = fichier.read()
     return content
 
 
-def writefile(full_path, content):
-    with open(full_path, "w+") as fichier:
+def writefile(file_path, content):
+    with open(file_path, "w+") as fichier:
         fichier.write(content)
 
 
