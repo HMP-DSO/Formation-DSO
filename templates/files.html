@@ -31,14 +31,14 @@
     <ul>
         {% for file in files%}
         <li>
-            <a href="http://localhost:5000/view?file={{ file }}" >{{ file }}</a>
+            <a href="http://localhost:8000/view?file={{ file }}" >{{ file }}</a>
             <!-- {{ file }} -->
         </li>
         {% endfor %}
     </ul>
     
     <!-- 
-    <form action="http://localhost:5000/view" method="get">
+    <form action="http://localhost:8000/view" method="get">
         <label for="file">Nom du fichier :</label>d
         <input type="text" id="file" name="file">
         <button type="submit">Voir le contenu</button>
