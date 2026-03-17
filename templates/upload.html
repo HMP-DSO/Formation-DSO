@@ -2,11 +2,13 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formation-HMP</title>
 </head>
+
 <body>
     <!--
     <div class="logo-container">
@@ -17,93 +19,93 @@
         <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/upload">Upload</a></li>
-            <!-- <li><a href="/files">Files</a></li> -->
+            <li><a href="/files">Files</a></li>
             <li><a href="#">À propos</a></li>
             <li><a href="#">Contact</a></li>
         </ul>
     </nav>
     <section id="uploadhtml">
         <h1>Upload a YAML File</h1>
-            <div class="upload-file">
-                <form action="/uploaded" method="post" enctype="multipart/form-data">
-                    <input type="file" name="file" />
-                    <input type="submit" value="Upload File" />
-                </form>
-            </div>
-            <h1>Contenu du fichier YAML</h1>
-            {% if file_content %}
-            <ul>
-                {% if file_content is mapping %}
-                    {% for key, value in file_content.items() %}
-                            <li class="no">
-                                <div class="key">
-                                    <strong>{{ key }}:</strong>
-                                </div>
-                                {% if value is mapping %}
-                                        <!-- Si la valeur est un dictionnaire, on le parcourt récursivement -->
-                                    <div class="subkey">
-                                        <ul>
-                                            {% for subkey, subvalue in value.items() %}
-                                            <li class="no">
-                                                {{ subkey }}:
-                                                {% if subvalue is mapping %}
-                                                    <!-- Si la valeur est un dictionnaire imbriqué -->
-                                                    <ul>
-                                                        {% for subsubkey, subsubvalue in subvalue.items() %}
-                                                                <li class="no">{{ subsubkey }}: {{ subsubvalue }}</li>
-                                                        {% endfor %}
-                                                    </ul>
-                                                    {% elif subvalue is sequence and subvalue is not string %}
-                                                    <!-- Si la valeur est une liste -->
-                                                    <ul>
-                                                        {% for item in subvalue %}
-                                                                <li class="no">{{ item }}</li>
-                                                        {% endfor %}
-                                                    </ul>
-                                                    {% else %}
-                                                    <!-- Si c'est une valeur simple ou une chaîne de caractères -->
-                                                    {{ subvalue }}
-                                                {% endif %}
-                                            </li>
-                                        {% endfor %}
-                                        </ul>
-                                    </div>
-                                    {% elif value is sequence and value is not string %}
-                                    <!-- Si la valeur est une liste -->
-                                    <ul>
-                                        {% for item in value %}
-                                        <div class="subkey">
-                                            <li class="no">{{ item }}</li>
-                                        </div>
-                                        {% endfor %}
-                                    </ul>
-                                    {% else %}
-                                    <!-- Si c'est une valeur simple ou une chaîne de caractères -->
-                                    <ul>
-                                        <div class="subkey">
-                                            <li class="no">{{ value }}</li>
-                                        </div>
-                                    </ul>
-                                {% endif %}
-                            </li>
-                        <br>
+        <div class="upload-file">
+            <form action="/uploaded" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" />
+                <input type="submit" value="Upload File" />
+            </form>
+        </div>
+        <h1>Contenu du fichier YAML</h1>
+        {% if file_content %}
+        <ul>
+            {% if file_content is mapping %}
+            {% for key, value in file_content.items() %}
+            <li class="no">
+                <div class="key">
+                    <strong>{{ key }}:</strong>
+                </div>
+                {% if value is mapping %}
+                <!-- Si la valeur est un dictionnaire, on le parcourt récursivement -->
+                <div class="subkey">
+                    <ul>
+                        {% for subkey, subvalue in value.items() %}
+                        <li class="no">
+                            {{ subkey }}:
+                            {% if subvalue is mapping %}
+                            <!-- Si la valeur est un dictionnaire imbriqué -->
+                            <ul>
+                                {% for subsubkey, subsubvalue in subvalue.items() %}
+                                <li class="no">{{ subsubkey }}: {{ subsubvalue }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% elif subvalue is sequence and subvalue is not string %}
+                            <!-- Si la valeur est une liste -->
+                            <ul>
+                                {% for item in subvalue %}
+                                <li class="no">{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% else %}
+                            <!-- Si c'est une valeur simple ou une chaîne de caractères -->
+                            {{ subvalue }}
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% elif value is sequence and value is not string %}
+                <!-- Si la valeur est une liste -->
+                <ul>
+                    {% for item in value %}
+                    <div class="subkey">
+                        <li class="no">{{ item }}</li>
+                    </div>
                     {% endfor %}
+                </ul>
                 {% else %}
-                    {{ file_content }}
+                <!-- Si c'est une valeur simple ou une chaîne de caractères -->
+                <ul>
+                    <div class="subkey">
+                        <li class="no">{{ value }}</li>
+                    </div>
+                </ul>
                 {% endif %}
-            </ul>
-            
-            
+            </li>
+            <br>
+            {% endfor %}
             {% else %}
-            <p>Le fichier YAML est vide ou introuvable.</p>
+            {{ file_content }}
             {% endif %}
+        </ul>
+
+
+        {% else %}
+        <p>Le fichier YAML est vide ou introuvable.</p>
+        {% endif %}
         <br><br>
         <br><br>
 
     </section>
 
-    
-    
+
+
 
     <!-- Pied de page 
     <footer>
@@ -111,4 +113,5 @@
         <p><a href="#">Politique de confidentialité</a> | <a href="#">Conditions d'utilisation</a></p>
     </footer>-->
 </body>
+
 </html>
