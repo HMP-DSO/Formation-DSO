@@ -60,7 +60,7 @@ def uploaded():
             else:
                 print(f"{Fore.GREEN}[+] file uploded ! {file_name}{Fore.RESET}")
                 path = f'{Path(__file__).parent}'
-                path_full_write = f"{path}\\files\{file_name}"
+                path_full_write = f"{path}/files/{file_name}"
                 content = readfile(file_name)
                 writefile(path_full_write, content)
 
@@ -142,7 +142,7 @@ if __name__ == '__main__':
     gen_reqtxt(directory)
     app.run(debug=True)
 
-    @app.route('/files')
+@app.route('/files')
 def files():
     path = f'{Path(__file__).parent}'
     file_path = path + "\\files"
