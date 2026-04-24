@@ -60,7 +60,7 @@ def uploaded():
             else:
                 print(f"{Fore.GREEN}[+] file uploded ! {file_name}{Fore.RESET}")
                 path = f'{Path(__file__).parent}'
-                path_full_write = f"{path}\\files\{file_name}"
+                path_full_write = f"{path}/files/{file_name}"
                 content = readfile(file_name)
                 writefile(path_full_write, content)
 
@@ -141,3 +141,34 @@ if __name__ == '__main__':
     print(directory)
     gen_reqtxt(directory)
     app.run(debug=True)
+
+@app.route('/files')
+def files():
+    path = f'{Path(__file__).parent}'
+    file_path = path + "\\files"
+    print(file_path)
+    fichier = []
+    for item in os.listdir(file_path):
+        fichier.append(item)
+    return render_template('files.html', files=fichier)
+
+
+@app.route('/view')
+def view_file():
+    filename = request.args.get('file')  # Paramètre `file` passé dans l'URL
+    if not filename:
+        abort(400, description="Missing file parameter")
+
+    base_path = os.path.abspath('./files')  # Répertoire sécurisé
+    requested_path = os.path.abspath(os.path.join(base_path, filename))
+
+    # Vérifie que le chemin demandé reste dans le répertoire autorisé
+    if os.path.commonpath([base_path, requested_path]) != base_path:
+        abort(403, description="Access denied")
+
+    try:
+        with open(requested_path, 'r') as file:
+            content = file.read()  # Lire le contenu du fichier
+        return render_template('filecontent.html', filename=filename, content=content)
+    except Exception as e:
+        abort(500, description=str(e))
