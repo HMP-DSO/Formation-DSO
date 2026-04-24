@@ -25,6 +25,30 @@ def index():
 def upload():
     return render_template('upload.html')
     
+@app.route('/files')
+def files():
+    path = f'{Path(__file__).parent}'
+    file_path = path + "/files"
+    print(file_path)
+    fichier = []
+    for item in os.listdir(file_path):
+        fichier.append(item)
+    return render_template('files.html', files=fichier)
+
+
+@app.route('/view')
+def view_file():
+    filename = request.args.get('file')  # Paramètre `file` passé dans l'URL
+    base_path = os.path.abspath('./files')  # Répertoire sécurisé
+    requested_path = os.path.abspath(os.path.join(base_path, filename))
+
+
+    try:
+        with open(requested_path, 'r') as file:
+            content = file.read()  # Lire le contenu du fichier
+        return render_template('filecontent.html', filename=filename, content=content)
+    except Exception as e:
+        abort(500, description=str(e))   
 
 @app.route('/error')
 def error():
@@ -133,6 +157,7 @@ def gen_reqtxt(directory):
     with open("requirements.txt", "w") as f:
         for item in final_lib:
             f.write(item)
+
 
 if __name__ == '__main__':
     #Récupère le path de l'application
